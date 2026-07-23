@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahid / Ubax ❤️ - 40 Messages</title>
+    <style>
+        :root {
+            --primary: #d81b60;
+            --primary-light: #f8bbd0;
+            --bg-gradient: linear-gradient(135deg, #ffebee 0%, #fce4ec 50%, #f8bbd0 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-color: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px; /* تصميم متجاوب ومناسب للجوال والكمبيوتر */
+            margin: 0 auto;
+        }
+
+        /* شاشة القفل */
+        .lock-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-light);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-header {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .names-header {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .lock-text {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            background: #fff;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid var(--primary-light);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .password-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(216, 27, 96, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #d81b60, #ec407a);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(216, 27, 96, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* صفحة العرض (الأوراق الـ 40) */
+        .pages-viewer {
+            display: none;
+            width: 100%;
+        }
+
+        .page-card {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 2px solid #ffcdd2;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .page-card.active {
+            display: block;
+        }
+
+        .badge {
+            background: #ffebee;
+            color: #c62828;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid #ffcdd2;
+        }
+
+        .card-title {
+            color: #b71c1c;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .content-box-ar {
+            background: #fff;
+            border-right: 4px solid var(--primary);
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            line-height: 1.9;
+            font-size: 1rem;
+            color: #2c3e50;
+            text-align: right;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .content-box-so {
+            background: #fff5f8;
+            border-left: 4px solid #ec407a;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 0.98rem;
+            color: #4a148c;
+            text-align: left;
+            direction: ltr;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .nav-btns {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.2);
+        }
+
+        .nav-btn:disabled {
+            background: #cfd8dc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- شاشة القفل -->
+        <div class="lock-card" id="lockCard">
+            <div class="icon-header">🎀🌸🎀</div>
+            <div class="names-header">Shahid / Ubax</div>
+            
+            <p class="lock-text">
+                إلى أغلى أخت وصديقة،<br>
+                صممتُ لكِ هذه المساحة لتضم <b>40 ورقة ملونة</b> مليئة بالرسائل الدافئة والذكريات الجميلة باللغتين العربية والصومالية.<br>
+                مكان خاص محمي لا يراه أحد غيركِ.
+            </p>
+
+            <div class="input-group">
+                <input type="password" id="passInput" class="password-input" placeholder="أدخلي كلمة السر...">
+                <div id="errorMsg" class="error-msg">كلمة السر غير صحيحة! ❌</div>
+                <button class="btn" onclick="unlock()">افتحي الأوراق 💌</button>
+            </div>
+        </div>
+
+        <!-- عرض الأوراق الـ 40 -->
+        <div class="pages-viewer" id="pagesViewer">
+            <div id="pagesContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const ALLOWED_PASSWORDS = ["4.2025", "04.2025", "4/2025", "04/2025"];
+
+        // 📝 40 ورقة غنية (كل ورقة بها فقرة كاملة بالعربي وأسفلها بالصومالي)
+        const pagesData = [
+            {
+                ar: "🌿 **الورقة 1:** ما كان يوماً باللقاء تخطيط، ولكن الصدف الجميلة هي التي تزهر في حياتنا. الحمد لله الذي اختار لي أن ألقاكِ في هذه الحياة وتتقاطع طرقنا. أنتِ لستِ مجرد صديقة عابرة، بل نعمة نادرة أشكر الله عليها كل يوم. وجودكِ يضفي دفئاً وطمأنينة لا توصف.",
+                so: "🌿 **Warqadda 1aad:** Kulankeenii ma ahayn mid la qorsheeyay, laakiin isku-soo-beegga quruxda badan ayaa ah kan nolosheenna ubax ka dhiga. Waxaa mahad leh Eebbe oo ii doortay inaan noloshan kugu kula kulmo. Waxaad tahay naxariis naadir ah oo aan Eebbe ku mahadiyo maalin kasta."
+            },
+            {
+                ar: "❤️ **الورقة 2:** ساقكِ لي القدر كأجمل هدية ونعمة، وفي قلبي حبكِ ثابت لا يصغر مهما دارت الأيام وتغيرت الظروف. الأخت التي لم تلدها أمي هي أنتِ، ومكانتكِ في فؤادي مستقرة ومحفوظة بعناية. أعدكِ أن أظل الرفيقة الوفية لكِ دائماً وأبداً.",
+                so: "❤️ **Warqadda 2aad:** Qaddarku wuxuu ii kaaga dhigay hadiyaddii ugu quruxda badnayd. Qalbideyda jaceylkaaga wuxuu ku leeyahay meel go'an oo aan hoos u dhicin inta maalmuhu wareegayaan. Waxaad tahay walaashii ay hooyaday dhalin, meesha aad ku leedahay fuaadkaygana waa mid la ilaaliyay."
+            },
+            {
+                ar: "🕊️ **الورقة 3:** إن كان الفراق يغيب أجسادنا وينئى بنا المكان، فإن القلوب تبقى متعانقة بالدعاء الصادق والذكرى الجميلة. أرواحنا لا تفترق أبداً، وال مسافات مجرد أرقام وهمية لا تقوى على تقليل محبتكِ. تذكري دائماً أنكِ حاضرة في قلبي وفي كل دعوة أرفعها للسماء.",
+                so: "🕊️ **Warqadda 3aad:** Sida ay kala fogaanshaha jismiga noo kala bixiso, quluubtu waxay ku sii nสถานaysaa isku duubni ducada daacadda ah. Arwaaxdeenna waligeed ma kala tagaan, masaafooyinkuna waa tirooyin aan awood u lahayn in ay dhamaan oo ay yareeyaan jaceylkaaga."
+            },
+            {
+                ar: "🌸 **الورقة 4:** الصداقة الحقيقية لا تقاس أبداً بطول السنين، بل بعمق المواقف وصدق المشاعر وقت الحاجة. أنتِ أصدق رزق حظيتُ به، واليد الدافئة التي لا تتخلى عني مهما ساءت الظروف. أجد في قربكِ أماناً وفي حديثكِ راحة لروحي وقرة لعينيا.",
+                so: "🌸 **Warqadda 4aad:** Saaxiibtinimada dhabta ah waligeed lagu majaro sannadaha reerka, laakiin waxaa lagu cabbiraa qoto dheerida xaaladaha iyo daacadda dareenka. Waxaad tahay risqigii ugu daacadsanaa ee aan helay, iyo gacanta dihlada ah ee aan waligeed i ka tagin."
+            },
+            {
+                ar: "💌 **الورقة 5:** أعدكِ وعداً صادقاً أن تبقي دائماً تلك الصديقة المميزة التي أذكرها في خبايا دعواتي ومسراتي. لا توجد أيام تكتمل بدون أن أتمنى لكِ فيها كل الخير والبهجة. أنتِ شريكة الأفكار واللحظات السعيدة التي لا تُنسى مهما طال الزمن.",
+                so: "💌 **Warqadda 5aad:** Waxaan kuguma ballanqaadayaa ballan daacad ah in aad waligaa ahaan doonto saaxiibadaas gaarka ah ee aan ku xuso ducadayda. Ma jiraan maalmood dhamaystiran aniga oo aan ku wishin dhamaan wanaagga iyo farxadda."
+            },
+            {
+                ar: "🤍 **الورقة 6:** المسافات مجرد خطوط وهمية على الخريطة، لا تقوى على تقليل مكانتكِ العالية في قلبي. أينما ذهبتِ وكيفما كانت الأيام، تظلين الأقرب والأغلى على الإطلاق. محابكِ في صدري أعمق من أن تؤثر فيها ظروف أو شغف الحياة اليومية.",
+                so: "🤍 **Warqadda 6aad:** Masaafooyinku waa xariiqyo mala-awaal ah oo keliya, ma awoodaan in ay yareeyaan meeshaada sare ee qalbideyda. Mahadnaqa aan ku leeyahay laabtayda wuxuu ka qoto dheer yahay in ay saameeyaan xaaladaha ama mashquulka nolosha."
+            },
+            {
+                ar: "🎀 **الورقة 7:** ربّ أختٍ لم تلدها أمي، كنتِ ولا زلتِ أقرب الأرواح لروحي ووجهتي الآمنة. عندما أبحث عن البساطة والصدق أجدكِ أنتِ دون غيركِ. تعودتُ أن أكون معكِ على طبيعتي دون تصنّع أو خوف، وهذا أجمل ما في علاقتنا.",
+                so: "🎀 **Warqadda 7aad:** Waxaa jira walaal aysan hooyaday dhalin, waxaad ahayd oo aad wali tahay tan ugu dhow arwaaxda ruuxdayda. Marka aan raadiyo fududaynta iyo daacadda waxaan helaa adiga oo kaliya."
+            },
+            {
+                ar: "🌷 **الورقة 8:** شكراً لكِ على كل اللحظات الجميلة، والضحكات العفوية التي خرجت من القلب معكِ. شكراً للمواقف النبيلة التي أثبتتِ لي فيها دائماً أنكِ الملاذ والأخت السند. الحياة بكِ أصبحت أجمل، وألطف، وأكثر إشراقاً وبهاءً.",
+                so: "🌷 **Warqadda 8aad:** Waad mahadsan tahay dhamaan maalmoodkii quruxda badnaa iyo qosolkii ka soo go'ay qalbiga. Waad mahadsan tahay xaaladaha qiimaha leh ee aad iigu muujisay in aad tahay walaasha gabaadka ah. Nolosha adiga kaa ka dhigtay mid ka qurux badan."
+            },
+            {
+                ar: "🎈 **الورقة 9:** معكِ تعلمتُ أن الصداقة ليست مجرد كلمات تُكتب في الرسائل، بل هي ملاذ دافئ ووطن صغير. أنتِ المساحة التي ألجأ إليها حين يشتد بي التعب، والأذن الصاغية التي تفهمني دون أن أتكلم. دمتِ لي شمس أيام ي الضاحكة.",
+                so: "🎈 **Warqadda 9aad:** Adiga oo kale waxaan ku bartay in saaxiibtinimadu aysan ahayn oo kaliya kelmado lagu qaro fariimaha, laakiin ay tahay gabaad dihlada ah. Waxaad tahay meesha aan u cararo marka uu daalku igu badado."
+            },
+            {
+                ar: "⭐ **الورقة 10:** أنتِ النجمة الساطعة التي تضيء سماء أوقاتي المظلمة، واليد الرقيقة التي تمتد لترفعني. لا أستطيع أن أنسى موقفاً واحداً وقفتِ فيه بجانبي بدفء وحب. أدعو الله أن يملأ قلبكِ بالفرح والراحة كما ملأتِ حياتي بالخير.",
+                so: "⭐ **Warqadda 10aad:** Waxaad tahay xiddigta ifaysa ee sii ifisa samada maalmoodkayga madow, iyo gacanta naxariista leh. Ma illoobi karo hal xaalad oo aad garabkayga ku taagnaatay. Waxaan Eebbe ka baryayaa in uu qalbigaaga farxad ku buuxiyo."
+            },
+            {
+                ar: "📜 **الورقة 11:** القلوب الصادقة لا تتبدل بكثرة الغياب، ولا تتغير حين يبتعد المكان أو تشغلنا الأيام. محابكِ في قلبي محفورة بحروف من نور لا تمحوها السنون. كلما تذكرتكِ ابتسمتُ وشعرتُ بالامتنان لأنكِ صديقتي.",
+                so: "📜 **Warqadda 11aad:** Quluubta daacadda ah ma badalaan maqnaanshaha badani, mana ka badalaan marka uu meeshu fogaado. Jaceylkaaga qalbideyda ku qcrafted waa mid aan sannadaha tirada badan tiri karin."
+            },
+            {
+                ar: "🍃 **الورقة 12:** وجودكِ بحد ذاته طمأنينة وراحة بال، أنتِ لستِ صديقة فقط بل قطعة من الفرح والخير. يسعدني دائماً أن أراكِ بخير ومبتسمة ومقبلة على الحياة بكل شغف. أتمنى لكِ نجاحاً لا ينتهي وسعادة تغمر قلبكِ الرقيق.",
+                so: "🍃 **Warqadda 12aad:** Joogitaankaaga kaligiis waa xasilooni iyo degenaansho, waxaad tahay qeyb ka mid ah farxadda iyo wanaagga. Waxay igu waajibisaa inaan ku arko adigoo caafimaad qaba oo faraxsan."
+            },
+            {
+                ar: "💖 **الورقة 13:** للذكريات التي صنعناها معاً أثرٌ دافئ في الفؤاد يزداد جمالاً بمرور الأيام. كل تفصيلة صغيرة عشناها كانت تحمل طعماً خاصاً وسعادة حقيقية. أحتفظ بكل ذكرياتنا ككنز ثمين لا أفرّط فيه أبداً.",
+                so: "💖 **Warqadda 13aad:** Xusuusihii aan wada samaynay waxay ku leeyihiin saameyn dihlada ah oo qalbiga ku sii qurux badan maalin kستا. Dhamaan faahfaahinta yar ee aan wada noolayn waxay lahayd dhadhan gaar ah."
+            },
+            {
+                ar: "👑 **الورقة 14:** أينما كنتِ وحيثما حللتِ، أتمنى لقلبكِ الرقيق أن ينعم بالبهجة والسلام والسكينة. أنتِ تستحقين كل الأشياء الجميلة في هذا العالم لأن روحكِ نقية وقلبكِ أبيض. دمِتِ ملهمة ومصدر فخر لكل من يعرفكِ.",
+                so: "👑 **Warqadda 14aad:** Mahad oo dhan waxay u sugan tahay Eebbe, meel kasta oo aad joogto waxaan qalbigaaga u wishinayaa farxad iyo ammaan. Waxaad u laysta tahay dhamaan waxyaabaha quruxda badan sababtoo ah ruuxaaga waa mid safi ah."
+            },
+            {
+                ar: "🌻 **الورقة 15:** يا أجمل أخت واختارها قلبي لتكون ملجأي وسندي في هذه الدنيا المتقلبة. دمِتِ لي شيئاً جميلاً لا ينتهي، ونوراً يستضاء به في أوقات الشدة. لا توجد كلمات تكفي لوصف مكانتكِ العالية في نفسي.",
+                so: "🌻 **Warqadda 15aad:** Waxaad tahay walaashii ugu quruxda badnayd ee uu qalbideydu doortay in ay noqoto gabaadkayga. Waxaad iigu tahay wax qurux badan oo aan dhamaanayn, iyo iftiin ku ifa xaaladaha adag."
+            },
+            {
+                ar: "🔮 **الورقة 16:** قد تباعدنا الطرق وتنشغل الأيام بضغوطها المتكررة، لكن أرواحنا تلتقي دائماً. الصداقة الحقيقية هي التي تعيش في الوجدان حتى لو سكتت الألسن وابتعدت الأجساد. أنتِ حاضرة معي في كل لحظة وفي كل فكرة.",
+                so: "🔮 **Warqadda 16aad:** Sida ay waddooyinku noo kala bixinayaan, arwaaxdeenna waligeed waxay ku kulmaan meel sare. Saaxiibtinimada dhabta ah waa tan ku nool qalbiga xataa haddii ay afafku kimistaan."
+            },
+            {
+                ar: "✨ **الورقة 17:** المحبة الحقيقية هي التي تظل دافئة ونقية حتى في أوقات الصمت وقلة التواصل. لا نحتاج لكلام كثير لنعبر عما في قلوبنا، فالأرواح تتآلف وتفهم بعضها بالدعاء والنيات الطيبة. دمتِ لي أختي الغالية.",
+                so: "✨ **Warqadda 17aad:** Jaceylka dhabta ah waa kan sii dihlada ah oo safi ah xataa maalmoodka kimistaanka. U ma baahnin hadal badan si aan u muujino waxa qalbigu ku jiro, arwaaxdu waxay ku isku afgarataa ducada."
+            },
+            {
+                ar: "🕯️ **الورقة 18:** أنتِ المساحة الآمنة التي أستطيع أن أكون فيها على طبيعتي دون خوف أو تصنّع. مع خفقة كل قلب، أجدد شكري لله على وجودكِ في حياتي. أرجو لكِ أياماً مليئة بالطمأنينة والأمل والنجاح دائمًا.",
+                so: "🕯️ **Warqadda 18aad:** Waxaad tahay meesha ammaan ah ee aan ku noqon karo sifatayda dhabta ah aniga oo aan cabsi ka qabin. Maalin kasta waxaan cusbooneysiiyaa mahadnaqa Eebbe ee joogitaankaaga."
+            },
+            {
+                ar: "💎 **الورقة 19:** قيمتكِ ومكانتكِ ثابتة في قلبي كالجبل الراسي، لا تزاحمها الأيام ولا تضعفها الأعداء. أنتِ العوض الخميل والأخت التي أعتز بوجودها أمام الجميع. أدام الله بيننا الود والوفاء الصادق إلى الأبد.",
+                so: "💎 **Warqadda 19aad:** Qiimahaaga iyo meeshaada waa kuwo go'an oo qalbideyda ku yaal sida buurta. Maalmo tirada badan ma yareeyaan, dadka kale ma bedeli karaan. Eebbe ha waareeyo jaceylka iyo daacadda naga dhexeysa."
+            },
+            {
+                ar: "🍀 **الورقة 20:** أجمل أحداث حياتي هي تلك الصدفة النقية التي جعلت طريقي يتقاطع مع طريقكِ المعطاء. تعلمتُ منكِ الصبر، والوفاء، والابتسامة في وجه الصعاب. أنتِ مصدر إلهام حقيقي لي ولكل من حولكِ.",
+                so: "🍀 **Warqadda 20aad:** Waxyaabaha ugu quruxda badan ee noloshayda ku dhacay waa isku-soo-beeggii daahirka ahaa ee waddadayda ku daray waddadaada. Waxaan ka dhex bartay adiga samirka iyo daacadda."
+            },
+            {
+                ar: "🎨 **الورقة 21:** لو كتبتُ في وصف معزتكِ مجلدات وأبياتاً، لما وفت الحروف قدركِ الرفيع في نفسي. الكلام يقف عاجزاً أحياناً عن إظهار ما يكنّه الصدر من محبة وإخلاص. أستودعكِ الله في كل خطوة تخطينها.",
+                so: "🎨 **Warqadda 21aad:** Haddii aan ka qaro jaceylkaaga buugaag badan, xarafku ma bixin karaan qiimahaaga sare. Hadalku mararka qaar wuu cajiizabaa in uu muujiyo waxa laabta ku jira."
+            },
+            {
+                ar: "🎁 **الورقة 22:** صنعتُ لكِ هذه الأوراق الملونة لتكون لكِ ملجأً دافئاً يذكركِ دائماً بحبي لكِ. كلما شعرتِ بالوحدة أو التعب، افتحي هذه الصفحات واعلمي أن هناك قلباً يحبكِ ويدعو لكِ دائماً. أنتِ لستِ وحدكِ أبداً.",
+                so: "🎁 **Warqadda 22aad:** Waxaan u samayeeyay warqadahan si ay kugu noqdaan gabaad dihlada ah oo kugu xasuusiya jaceylkayga. Marka aad felti cidlo ama daal, fur bogaggan oo ogow in uu jiro qalbi kugu jecel."
+            },
+            {
+                ar: "💫 **الورقة 23:** تذكري دائماً: الفراق فراق أجساد فقط، أما أرواحنا فستظل دائماً متصلة ومتحابة. لا شيء يمكنه أن يغير الصداقة الصادقة التي بنيناها على التقوى والود. تبقين دائماً الأخت الأقرب لروحي.",
+                so: "💫 **Warqadda 23aad:** Waligaa xasuuso: Kala fogaanshu waa mid jismiga ah oo kaliya, arwaaxdeenna waligeed waxay sii noqon doonaan kuwo isku xiran. Waxba ma badali karaan saaxiibtinimada dhabta ah."
+            },
+            {
+                ar: "🌺 **الورقة 24:** أرجو أن تبتسمي الآن، لأنكِ أعمق وأغلى شخص يسكن ثنايا قلبي وعالمي. ابتسامتكِ تضيء الحياة وتجعل كل شيء يبدو أجمل وأبسط. أتمنى ألا تفارق البسمة وجهكِ الطيب أبداً.",
+                so: "🌺 **Warqadda 24aad:** Waxaan kaaga baryayaa in aad hadda bスマso, sababtoo ah waxaad tahay qofka ugu qoto dheer oo ugu qaalisan oo qalbideyda ku nool. Bスマsaaga wuxuu ifiyaa nolosha."
+            },
+            {
+                ar: "💎 **الورقة 25:** الصديقة الوفية هي الوطن الصغير الذي نلجأ إليه كلما شعرت أرواحنا بالتعب والشتات. معكِ أجد نفسي وعافيتي وراحت بالي. شكراً لأنكِ كنتِ دائماً ذلك الوطن الدافئ والآمن لي.",
+                so: "💎 **Warqadda 25aad:** Saaxiibada daacadda ah waa dalka yar ee aan u cararno marka arwaaxdeennu daalaan. Adiga oo kale waxaan ka helaa nafayda iyo degenaansho. Waad mahadsan tahay sida aad u ahayd dalkaas dihlada ah."
+            },
+            {
+                ar: "🕊️ **الورقة 26:** أدعو الله في كل وقت وحين أن يحفظكِ بعينه التي لا تنام، وأن يديم ابتسامتكِ. أدعو أن يبعد عنكِ كل هم أو حزن، وأن يفتح لكِ أبواب الخیر والنجاح من حيث لا تحتسبين.",
+                so: "🕊️ **Warqadda 26aad:** Waxaan Eebbe ka baryayaa maalin kasta in uu kugu ilaaliyo jaleecada aan seexan. Waxaan baryayaa in uu kaaga fogeeyo murugo kasta oo uu kugu furo albaabada wanaagga."
+            },
+            {
+                ar: "🌷 **الورقة 27:** في كل مرحلة من مراحل حياتي، ستبقين أنتِ الفصل المفضل والذكرى الأجمل التي أعتز بها. وجودكِ أعطى لل سنين معنى أجمل ورسم في ذاكرتي صوراً لا تمحى. دمِتِ لي فخراً وذخراً.",
+                so: "🌷 **Warqadda 27aad:** Qaab kasta oo nolosha ah, waxaad ahaan doontaa qeybta aan ugu jecelahay iyo xusuusta ugu quruxda badan. Joogitaankaaga wuxuu sannadaha sii siiyay maano ka qurux badan."
+            },
+            {
+                ar: "🌸 **الورقة 28:** لم تكوني يوماً عبئاً أو ثقلاً، بل كنتِ دائماً الخفة التي تجعل أوقاتي الصعبة تطير. بكلمة منكِ يزول الهم، وبابتسامة تشرق الحياة من جديد. أنتِ نعمة تستحق أن أشكر الله عليها في كل لحظة.",
+                so: "🌸 **Warqadda 28aad:** Waligaa ma ahayn kuleyl ama raddad, laakiin waxaad ahayd fududaynta oo dhanta maalmoodkayga adag. Kelmad kaaga timaada waxay bixisaa murugada."
+            },
+            {
+                ar: "💌 **الورقة 29:** أنتمي بكل جوارحي إلى تلك الأوقات البسيطة التي قضيناها معاً، حيث كان الفرح يملأ قلبين. الذكريات مع الأوفياء لا تموت بل تزداد قيمة مع الزمن. أعتز بكل لحظة جمعتني بكِ.",
+                so: "💌 **Warqadda 29aad:** Waxaan u tagaa dhamaan maalmoodkii fududayd ee aan wada noolayn, meshaas oo farxadu ku buuxisay laba qalbi. Xusuustu ma dhimato oo waxay sii korortaa qiimaha."
+            },
+            {
+                ar: "🌿 **الورقة 30:** تبقى الأخت والرفيقة الصادقة هي المكسب الحقيقي والكنز الأكبر من هذه الدنيا الفانية. الأيام تغير كل شيء، لكن المعادن الأصيلة تزداد بريقاً وتألقاً مع مرور السنين. أنتِ من أثمن ما ملكت.",
+                so: "🌿 **Warqadda 30aad:** Walaasha iyo saaxiibada daacadda ah waxay sii noqdaan faa'iidada dhabta ah ee dunidan. Maalmo tirada badan waxay badalaan wax kasta, laakiين birta safiga ah waxay sii korortaa iftiinka."
+            },
+            {
+                ar: "⭐ **الورقة 31:** كل حديث معكِ هو جولة من الهدوء والراحة لقلبي المتعب. تجيدين ترميم روحي بكلامكِ الطيب ونيتكِ الصافية. لا حرماني الله من هذا القرب وهذا الود العظيم الذي يجمعنا.",
+                so: "⭐ **Warqadda 31aad:** Hadal kasta oo aan leenahay waa safar degenaansho ah oo qalbideyda daallan u yimaada. Waxaad ku wanaagsan tahay in aad ruuxdayda ku dhisatid hadalkaaga wanaagsan."
+            },
+            {
+                ar: "💖 **الورقة 32:** أثق بكِ ثقة عميقة تغنيني عن كل العالم، وأعلم أن قلبكِ الصافي لا يغيره غياب ولا تبدله ظروف. الصداقة المبنية على الصدق تبقى شامخة كالأشجار المورقة. أنتِ السند الذي أتكئ عليه بثبات.",
+                so: "💖 **Warqadda 32aad:** Waxaan kugu kalsoon nahay kalsooni qoto dheer oo iigu filan dhamaan mundada. Waxaan ogahay in qalbigaaga safiga ah aysان badalin maqnaansho. Waxaad tahay gabaadka aan ku tiirsado."
+            },
+            {
+                ar: "🎀 **الورقة 33:** دمتِ لي نوراً يضيء عتمتي، ودفئاً يزرع الأمان في نفسي، وسنداً أخوياً أتفاخر به. عندما يسألوني عن الوفاء أذكر اسمكِ بكل فخر واعتزاز. أسال الله أن يحفظكِ من كل سوء ومكروه.",
+                so: "🎀 **Warqadda 33aad:** Waxaad iigu waarraysaa iftiin ku ifa madowgayga, iyo dihlada ammaan ku beerata nafayda. Marka ay i weydiiyaan daacadda waxaan xusbaa magacaaga adoo kiis ah."
+            },
+            {
+                ar: "🌻 **الورقة 34:** قد نختلف في الآراء أحياناً أو نتغير مع مر السنين، لكن المكانة العالية التي بنيناها تستعصي على الهدم. جذور محبتنا ضاربة في أعماق القلب ولا تهزها رياح الأيام. أختي وحبيبتي إلى الأبد.",
+                so: "🌻 **Warqadda 34aad:** Mararka qaar waan ku kala tofagaynaa ra'yiga, laakiin meesha sare ee aan dhisnay ma dhibsato. Xididdada jaceylkeennu waxay ku yaallaan qoto dheerida qalbiga."
+            },
+            {
+                ar: "📜 **الورقة 35:** في كل صفحة من صفحات أيامي وسجلات ذاكرتي، أجد لكِ بصمة جميلة لا تُنسى ولا تتكرر. جعلتِ لحياتي طعماً آخر وأضفتِ إليها ألواناً من المودة والتآخي. شكراً لأنكِ في حياتي.",
+                so: "📜 **Warqadda 35aad:** Bog kستا oo ka mid ah bogagga maalmoodkayga, waxaan ka helaa raad qurux badan oo aan la illoobi karin. Waxaad nolosheyda siisay dhadhan kale."
+            },
+            {
+                ar: "🔮 **الورقة 36:** أسال الله الحليم الكريم أن يجمعنا دائماً على الخير والوفاء، وأن يحقق لكِ كل ما يتمنى قلبكِ النقي. أتمنى أن أراكِ دائماً في أعلى المراتب وأسعد الأحوال. أنتِ تستحقين الأفضل دائماً.",
+                so: "🔮 **Warqadda 36aad:** Waxaan Eebبه ka baryayaa in uu noo wada brings wanaagga iyo daacadda, oo uu kugu rreyeeyo dhamaan waxa qalbigaaga safiga ah wisto. Waxaad u laysta tahay waxa ugu wanaagsan."
+            },
+            {
+                ar: "🍃 **الورقة 37:** قلبكِ الطيب والحديث الدافئ هما النعمة التي أدعو الله ألا تزول من حياتي أبداً. الصداقة الحقيقية هي رزق من السماء، وأنتِ أجمل الأرزاق التي سُاقت إليّ. أدامكِ الله لي شيئاً جميلاً.",
+                so: "🍃 **Warqadda 37aad:** Qalbigaaga wanaagsan iyo hadalka dihlada ah waa naxariista aan Eebbe ka baryayo in aysan dhamaan. Saaxiibtinimada dhabta ah waa risqi ka yimaada samada."
+            },
+            {
+                ar: "👑 **الورقة 38:** تبقى المحبة الصادقة بين القلوب الوفية عهداً متيناً لا يقطعه بَعد الأماكن ولا شغف الحياة. أنتِ الأخت التي أثبتت لي الأيام صدق معدنها ونقاء روحها. دمتِ في حفظ الله ورعايته.",
+                so: "👑 **Warqadda 38aad:** Jaceylka daacadda ah ee quluubta wada jiro wuxuu sii noqdaa ballan adag oo aysan kala bixin karin fogaanta meelaha. Waxaad tahay walaasha ay maalmuhu muujiyeen safaynteeda."
+            },
+            {
+                ar: "❤️ **الورقة 39:** أنتِ لستِ مجرد جزء عادي من حياتي فحسب، بل أنتِ من أجمل وأعمق أسباب بهجتي وطمأنينتي فيها. كل عام وأنتِ بقلبي أقرب، ولروحي أحب وأغلى رفيقة على الإطلاق.",
+                so: "❤️ **Warqadda 39aad:** Adigu ma ahayn oo kaliya qeyb caadi ah oo nolosheyda ka mid ah, laakiin waxaad tahay sababaha ugu quruxda badan oo farxadayda ah. Sannad kasta waxaad qalbideyda ku tahay tan ugu dhow."
+            },
+            {
+                ar: "❤️ **الورقة 40 والأخيرة:** Shahid / Ubax.. معاً للأبد، روحاً وقلباً وحباً لا يغيره غياب أو زمن! ستظلين دائماً رفيقة الدرب والأخت التي لا بديل لها في قلبي. شكراً لكِ على كل شيء. ✨",
+                so: "❤️ **Warqadda 40aad:** Shahid / Ubax.. Waligiin wada jir, ruux, qalbi iyo jaceyl aan badalin maqnaansho ama waqti! Waxaad waligaa ahaan doontaa saaxiibada waddada iyo walaasha aan bedelka lahayn. Waad mahadsan tahay dhamaan wax kasta. ✨"
+            }
+        ];
+
+        let currentPage = 0;
+
+        function unlock() {
+            var input = document.getElementById('passInput').value.trim();
+            var errorMsg = document.getElementById('errorMsg');
+            var lockCard = document.getElementById('lockCard');
+            var pagesViewer = document.getElementById('pagesViewer');
+
+            if (ALLOWED_PASSWORDS.includes(input)) {
+                buildPages();
+                lockCard.style.display = "none";
+                pagesViewer.style.display = "block";
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        function buildPages() {
+            const container = document.getElementById('pagesContainer');
+            container.innerHTML = "";
+
+            pagesData.forEach((data, index) => {
+                const card = document.createElement('div');
+                card.className = `page-card ${index === 0 ? 'active' : ''}`;
+                card.id = `page-${index}`;
+
+                card.innerHTML = `
+                    <div class="badge">الورقة ${index + 1} من 40 📄</div>
+                    <div class="card-title">Shahid / Ubax</div>
+                    <div class="content-box-ar">${data.ar}</div>
+                    <div class="content-box-so">${data.so}</div>
+                    <div class="nav-btns">
+                        <button class="nav-btn" onclick="changePage(-1)" ${index === 0 ? 'disabled' : ''}>⬅️ السابقة</button>
+                        <button class="nav-btn" onclick="changePage(1)" ${index === pagesData.length - 1 ? 'disabled' : ''}>التالية ➡️</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function changePage(direction) {
+            const totalPages = pagesData.length;
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage += direction;
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage >= totalPages) currentPage = totalPages - 1;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
